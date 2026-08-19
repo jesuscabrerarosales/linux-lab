@@ -1,0 +1,41 @@
+services:
+
+  linux-lab:
+    image: ubuntu:24.04
+
+    container_name: ${LAB_NAME}
+
+    hostname: linux-lab
+
+    environment:
+      LAB_NAME: ${LAB_NAME}
+      LAB_ENV: ${LAB_ENV}
+      LAB_OWNER: ${LAB_OWNER}
+      TZ: ${TZ}
+
+      HTTP_PROXY: ${HTTP_PROXY}
+      HTTPS_PROXY: ${HTTPS_PROXY}
+      http_proxy: ${http_proxy}
+      https_proxy: ${https_proxy}
+
+    stdin_open: true
+    tty: true
+
+    working_dir: /workspace
+
+    volumes:
+      - ./data:/workspace
+
+    networks:
+      - devops-lab-net
+
+    cpus: "1.0"
+    mem_limit: "1g"
+    mem_reservation: "256m"
+
+    command: /bin/bash
+
+networks:
+  devops-lab-net:
+    name: devops-lab-network
+    driver: bridge
