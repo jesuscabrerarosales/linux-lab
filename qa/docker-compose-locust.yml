@@ -1,0 +1,33 @@
+services:
+  locust-master:
+    image: locustio/locust
+    container_name: locust-master
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./locust:/mnt/locust
+    command: >
+      -f /mnt/locust/locustfile.py
+      --master
+      --host=http://host.docker.internal:8080
+    networks:
+      - locust-net
+
+  locust-worker:
+    image: locustio/locust
+    volumes:
+      - ./locust:/mnt/locust
+    command: >
+      -f /mnt/locust/locustfile.py
+      --worker
+      --master-host=locust-master
+    depends_on:
+      - locust-master
+    deploy:
+      replicas: 4
+    networks:
+      - locust-net
+
+networks:
+  locust-net:
+    driver: bridge
